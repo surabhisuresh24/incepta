@@ -1,0 +1,528 @@
+:root {
+  --bg-top: #0f3f64;
+  --bg-bottom: #1db4a8;
+  --accent: #ffd54f;
+  --text-primary: #ffffff;
+  --card-bg: rgba(13, 50, 92, 0.85);
+  /* Darker, more opaque */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000;
+  /* Black background for desktop letterboxing */
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  /* Standard web bg */
+  color: #333;
+}
+
+/* Kiosk Home Wrapper */
+.homeWrapper {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  /* Use dynamic height for wrapper too */
+  margin: 0;
+  padding: 0;
+  background: url('/landscape.png') center center / cover no-repeat;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Strict 9:16 Container for Content */
+.leaderboardContainer {
+  height: 100%;
+  /* Fill the wrapper exactly */
+  width: 95vw;
+  max-width: 1000px;
+  min-width: 300px;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1.6vh 3vh;
+  /* Safe area */
+  position: relative;
+}
+
+.leaderboardHeader {
+  text-align: center;
+  margin-top: 3vh;
+  /* Reduced from 10vh to prevent pushing content too far down on small screens */
+  min-height: 12vh;
+  /* Ensure space for logo */
+  margin-bottom: 2vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerLogo {
+  width: auto;
+  max-width: 80%;
+  /* Increased size */
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 1vh;
+  max-height: clamp(8vh, 10vh, 12vh);
+}
+
+.leaderboardTitle {
+  font-size: clamp(1.6vh, 2rem, 2.6vh);
+  /* Responsive font size */
+  font-weight: 900;
+  color: #ffd54f;
+  /* Yellow title */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 1vh 0;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.adminLinkTop {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5vh;
+  text-decoration: none;
+  opacity: 0.5;
+}
+
+.leaderboardMain {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6vh, 1.2vh, 1.5vh);
+  /* Increased gap */
+  overflow: hidden;
+  /* Keep all branches visible without scrolling */
+  padding: 0 1vh;
+  min-height: 0;
+}
+
+.leaderboardCard {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(20, 60, 100, 0.9), rgba(20, 60, 100, 0.7));
+  border-radius: 1.5vh;
+  padding: 0;
+  height: clamp(7vh, 8.5vh, 10vh);
+  /* Taller cards */
+  min-height: 60px;
+  /* Minimum height for mobile */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  position: relative;
+  flex-shrink: 0;
+  /* Prevent squishing */
+  overflow: hidden;
+}
+
+/* Rank Styling */
+.cardRank {
+  width: 14%;
+  font-size: clamp(3.6vh, 4.9vh, 5.6vh);
+  /* Huge rank */
+  font-weight: 900;
+  text-align: center;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Divider Bar */
+.cardDivider {
+  width: 0.8vh;
+  height: 70%;
+  border-radius: 1vh;
+  margin-right: 2vh;
+  background-color: #ccc;
+  /* Default fallback */
+}
+
+.cardInfo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-right: 2vh;
+}
+
+.cardName {
+  font-size: clamp(2.1vh, 2.6vh, 2.9vh);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cardRight {
+  display: flex;
+  align-items: center;
+  padding-right: 3.6vh;
+  gap: clamp(0.6vh, 0.9vh, 1.2vh);
+  justify-content: flex-end;
+  min-width: clamp(11vh, 14vh, 17vh);
+}
+
+.cardCrown {
+  width: clamp(2.4vh, 3.2vh, 3.8vh);
+  height: auto;
+  flex: 0 0 clamp(2.4vh, 3.2vh, 3.8vh);
+  margin-left: clamp(0.4vh, 0.7vh, 1vh);
+}
+
+.cardScore {
+  font-size: clamp(3vh, 3.8vh, 4.3vh);
+  font-weight: 900;
+  color: #ffd54f;
+  /* Global yellow score */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  min-width: 5ch;
+  text-align: right;
+}
+
+/* Moving light sweep effect */
+.leaderboardCard::after {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%);
+  transform: translateX(-70%);
+  animation: cardSweep 5s linear infinite;
+  animation-delay: -2.5s;
+  will-change: transform;
+  pointer-events: none;
+}
+
+
+@keyframes cardSweep {
+  0% { transform: translateX(-70%); }
+  100% { transform: translateX(70%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaderboardCard::after {
+    animation: none;
+  }
+}
+
+/* Rank Specific Colors - ONLY for Score now */
+
+/* Rank 1: Yellow */
+.leaderboardCard.rank-1 .cardScore {
+  color: #ffd700;
+}
+
+/* Highlight first branch */
+.leaderboardCard.rank-1 {
+  transform: scale(1.03);
+  transform-origin: center;
+  margin: 0.2vh 0 0.8vh;
+  z-index: 1;
+}
+
+/* Subtle emphasis without changing shape */
+.leaderboardCard.rank-1 .cardRank,
+.leaderboardCard.rank-1 .cardName,
+.leaderboardCard.rank-1 .cardScore {
+  transform: scale(1.1);
+  transform-origin: center;
+}
+
+/* Rank 2: Light Blue */
+.leaderboardCard.rank-2 .cardScore {
+  color: #fff;
+}
+
+/* Rank 3: Orange/Red */
+.leaderboardCard.rank-3 .cardScore {
+  color: #fff;
+}
+
+/* Rank 4: Purple (Reference) */
+.leaderboardCard.rank-4 .cardScore {
+  color: #fff;
+}
+
+/* Rank 5: Green/Cyan (Reference) */
+.leaderboardCard.rank-5 .cardScore {
+  color: #fff;
+}
+
+/* Rank 6: Teal (Reference) */
+.leaderboardCard.rank-6 .cardScore {
+  color: #fff;
+}
+
+/* Fallback for others */
+.leaderboardCard.rank-other .cardDivider {
+  background-color: #90a4ae;
+}
+
+
+.footer {
+  padding: 0.6vh 0 calc(0.6vh + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 4vh;
+}
+
+.footerLogo {
+  width: auto;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+  max-height: clamp(5vh, 6vh, 7vh);
+}
+
+@media (max-aspect-ratio: 9/16) {
+  .leaderboardContainer {
+    padding: 1.2vh 2.4vh;
+  }
+
+  .footerLogo {
+    max-height: clamp(5.4vh, 6.6vh, 7.4vh);
+  }
+
+  .leaderboardCard {
+    height: clamp(6vh, 7.2vh, 8.4vh);
+    min-height: 52px;
+  }
+
+  .leaderboardHeader {
+    margin-top: 2.2vh;
+    min-height: 10vh;
+  }
+
+  .leaderboardMain {
+    gap: clamp(0.4vh, 0.9vh, 1.2vh);
+  }
+
+  .footer {
+    padding: 0.4vh 0 calc(0.8vh + env(safe-area-inset-bottom));
+  }
+}
+
+.loadingMsg,
+.emptyMsg {
+  text-align: center;
+  font-size: 2vh;
+  opacity: 0.7;
+  padding-top: 5vh;
+}
+
+/* Admin Styles */
+.adminWrapper {
+  min-height: 100vh;
+  width: 100vw;
+  background: url('/landscape.png') center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 3vh;
+  color: var(--text-primary);
+}
+
+.adminPanel {
+  width: min(900px, 92vw);
+  background: rgba(13, 50, 92, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 3vh 3vh 3.2vh;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.adminHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2vh;
+}
+
+.adminTitle {
+  margin: 0 0 0.6vh 0;
+  font-size: clamp(2.2vh, 2.6rem, 3.2vh);
+  letter-spacing: 1.5px;
+  color: #ffd54f;
+  text-transform: uppercase;
+}
+
+.backLink {
+  color: #ffffff;
+  text-decoration: none;
+  opacity: 0.9;
+  font-size: 1.6vh;
+}
+
+.tabContainer {
+  display: inline-flex;
+  gap: 1vh;
+  background: rgba(20, 60, 100, 0.6);
+  padding: 0.6vh;
+  border-radius: 999px;
+  margin-bottom: 2vh;
+}
+
+.tab {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  padding: 0.8vh 2vh;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.tab.active {
+  background: rgba(255, 213, 79, 0.2);
+  color: #ffd54f;
+}
+
+.tabContent {
+  display: grid;
+  gap: 1.4vh;
+}
+
+.formGroup {
+  display: grid;
+  gap: 0.6vh;
+}
+
+.formGroup label {
+  text-align: left;
+  opacity: 0.9;
+  font-size: 1.6vh;
+}
+
+.formInput {
+  width: 100%;
+  padding: 1.1vh 1.4vh;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(9, 35, 65, 0.8);
+  color: #fff;
+  outline: none;
+}
+
+.formInput::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.submitBtn,
+.deleteBtn {
+  border: 0;
+  border-radius: 10px;
+  padding: 1vh 2vh;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.submitBtn {
+  background: #ffd54f;
+  color: #0f2d4a;
+}
+
+.deleteBtn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.branchList {
+  margin-top: 1.5vh;
+  display: grid;
+  gap: 1vh;
+}
+
+.branchItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1vh 1.4vh;
+  border-radius: 12px;
+  background: rgba(20, 60, 100, 0.7);
+}
+
+.branchName {
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.branchId {
+  margin-left: 1vh;
+  opacity: 0.7;
+  font-size: 1.3vh;
+}
+
+.small {
+  opacity: 0.7;
+  font-size: 1.5vh;
+}
+
+.leaderboardPreview {
+  margin-top: 1.2vh;
+  display: grid;
+  gap: 0.8vh;
+}
+
+.previewCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9vh 1.3vh;
+  border-radius: 12px;
+  background: rgba(20, 60, 100, 0.6);
+}
+
+.previewLeft {
+  display: flex;
+  gap: 1.2vh;
+  align-items: center;
+}
+
+.previewRank {
+  font-weight: 800;
+  color: #fff;
+}
+
+.previewName {
+  font-weight: 600;
+}
+
+.previewScore {
+  color: #ffd54f;
+  font-weight: 800;
+}
+
+@media (max-aspect-ratio: 9/16) {
+  .adminWrapper {
+    padding: 3vh 2vh;
+  }
+
+  .adminPanel {
+    width: 94vw;
+    padding: 2.5vh 2.4vh 2.8vh;
+  }
+}

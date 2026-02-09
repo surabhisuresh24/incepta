@@ -1,0 +1,7 @@
+node_modules/
+.next/
+
+# dependencies
+inception/node_modules/
+# next
+inception/.next/
